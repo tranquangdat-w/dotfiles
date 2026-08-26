@@ -142,6 +142,14 @@ return {
             },
             glyphs = {
               modified = "●",
+              folder = {
+                default = "",
+                open = "",
+                empty = "",
+                empty_open = "",
+                symlink = "",
+                symlink_open = "",
+              },
               git = {
                 unstaged = "✗",
                 staged = "✓",
@@ -160,6 +168,13 @@ return {
           show_on_open_dirs = false,
         },
       })
+
+      -- match oil: folder icon uses Directory color instead of nvim-tree's #8094b4
+      local function folder_icon_hl()
+        vim.api.nvim_set_hl(0, "NvimTreeFolderIcon", { link = "Directory" })
+      end
+      folder_icon_hl()
+      vim.api.nvim_create_autocmd("ColorScheme", { callback = folder_icon_hl })
     end
   },
   {
