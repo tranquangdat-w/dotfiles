@@ -13,8 +13,25 @@ return {
       vim.g.db_ui_execute_on_save = 0            -- không tự execute query khi :w
       vim.g.db_ui_win_position = 'left'          -- 'left' hoặc 'right'
 
-      vim.keymap.set("n", "<leader>db", ":DBUIToggle<CR>",
-        { noremap = false, silent = true, desc = "Toggle database UI" })
+      -- <leader>db: mở DBUI trong tab riêng. Đã có tab dbui → nhảy tới, đang ở đó → đóng tab.
+      vim.keymap.set("n", "<leader>db", function()
+        local cur_tab = vim.api.nvim_get_current_tabpage()
+        for _, tab in ipairs(vim.api.nvim_list_tabpages()) do
+          for _, win in ipairs(vim.api.nvim_tabpage_list_wins(tab)) do
+            if vim.bo[vim.api.nvim_win_get_buf(win)].filetype == "dbui" then
+              if tab == cur_tab then
+                vim.cmd("tabclose")
+              else
+                vim.api.nvim_set_current_tabpage(tab)
+                vim.api.nvim_set_current_win(win)
+              end
+              return
+            end
+          end
+        end
+        vim.cmd("tabnew")
+        vim.cmd("DBUI")
+      end, { silent = true, desc = "Database UI in new tab" })
       -- Table helpers: query có sẵn khi expand table trong drawer.
       -- Không tự execute (execute_on_save=0) → mở template để điền rồi <C-s> chạy.
       vim.g.db_ui_table_helpers = {
@@ -33,6 +50,18 @@ return {
         callback = function()
           require('dbout-context').attach({ context_lines = 2 }) -- 2 để lấy cả dòng tên cột + dòng gạch ngang
           vim.cmd('resize ' .. math.floor(vim.o.lines * 0.5))    -- kết quả query cao 50% màn hình
+        end,
+      })
+      -- Grid kết quả của dadbod-grip cao 65% màn hình.
+      -- Grid không set filetype → bám BufWinEnter, nhận diện qua view._sessions
+      -- (chỉ buffer grid có session; loại trừ query pad / schema / welcome).
+      vim.api.nvim_create_autocmd('BufWinEnter', {
+        callback = function(args)
+          local ok, view = pcall(require, 'dadbod-grip.view')
+          if not ok or not (view._sessions and view._sessions[args.buf]) then return end
+          local win = vim.fn.bufwinid(args.buf)
+          if win == -1 or vim.api.nvim_win_get_config(win).relative ~= '' then return end
+          vim.api.nvim_win_set_height(win, math.floor(vim.o.lines * 0.65))
         end,
       })
       vim.api.nvim_create_autocmd('FileType', {

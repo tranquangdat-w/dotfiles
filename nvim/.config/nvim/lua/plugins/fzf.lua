@@ -39,6 +39,10 @@ return {
 
       local aerial = require("aerial")
       aerial.setup({
+        on_attach = function(bufnr)
+          vim.keymap.set("n", "[m", "<cmd>AerialPrev<CR>", { buffer = bufnr })
+          vim.keymap.set("n", "]m", "<cmd>AerialNext<CR>", { buffer = bufnr })
+        end,
         layout = {
           min_width = 30,
           default_direction = "left",

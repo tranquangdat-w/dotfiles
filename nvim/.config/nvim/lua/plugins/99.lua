@@ -35,7 +35,7 @@ return {
     local basename = vim.fs.basename(cwd)
     _99.setup({
       provider = AgyProvider,
-      model = "gemini-3.7-flash-high",
+      model = "gemini-3.7-flash-medium",
       logger = {
         level = _99.DEBUG,
         path = "/tmp/" .. basename .. ".99.debug",

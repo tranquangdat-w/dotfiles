@@ -136,7 +136,7 @@ return {
             show = {
               git = true,
               file = true,
-              folder = false,
+              folder = true,
               folder_arrow = true,
               modified = true,
             },
