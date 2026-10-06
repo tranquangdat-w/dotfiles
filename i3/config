@@ -14,7 +14,7 @@ set $mod Mod4
 
 # Font for window titles. Will also be used by the bar unless a different font
 # is used in the bar {} block below.
-font pango:Jetbrains Mono Nerd Font 8
+font pango:Jetbrains Mono Nerd Font 11.5
 
 # This font is widely installed, provides lots of unicode glyphs, right-to-left
 # text rendering and scalability on retina/hidpi displays (thanks to pango).
@@ -51,15 +51,16 @@ floating_modifier $mod
 # or left-clicking anywhere into the window while holding the floating modifier.tiling_drag modifier titlebar
 
 # start a terminal
-bindsym $mod+Return exec kitty
+bindsym $mod+Return exec alacritty
 # i3-sensible-terminal
 
 # kill focused window
-bindsym $mod+Shift+q kill
+bindsym $mod+w kill
 
 # start dmenu (a program launcher)
-# bindsym $mod+d exec --no-startup-id dmenu_run
-bindsym $mod+d exec /home/$USER/.config/rofi/launchers/type-1/launcher.sh
+#bindsym $mod+d exec --no-startup-id dmenu_run
+bindsym $mod+space exec --no-startup-id lookapp
+
 
 # A more modern dmenu replacement is rofi:
 # bindcode $mod+40 exec "rofi -modi drun,run -show drun"
@@ -102,14 +103,14 @@ bindsym $mod+f fullscreen toggle
 
 # change container layout (stacked, tabbed, toggle split)
 bindsym $mod+s layout stacking
-bindsym $mod+w layout tabbed
+bindsym $mod+g layout tabbed
 bindsym $mod+e layout toggle split
 
 # toggle tiling / floating
 bindsym $mod+Shift+space floating toggle
 
 # change focus between tiling / floating windows
-bindsym $mod+space focus mode_toggle
+#bindsym $mod+space focus mode_toggle
 
 # focus the parent container
 bindsym $mod+a focus parent
@@ -195,27 +196,22 @@ bindsym $mod+shift+x exec --no-startup-id systemctl poweroff
 
 
 bar {
-    status_command i3status -c /home/$USER/.config/i3/i3status.conf
+   position top
+   i3bar_command i3bar --transparency
+   font pango:Jetbrains Mono Nerd Font Bold 11.5
+   status_command i3status -c /home/$USER/.config/i3/i3status.conf
 
-    position top
+   colors {
+       background #00000000
+       statusline #000000
+       separator  #000000
 
-    colors {
-        background #F5F5F5
-        statusline #000000
-        separator  #CCCCCC
-
-        # focused: nền xám nhạt, chữ đen
-        focused_workspace   #E0E0E0 #E0E0E0 #000000
-
-        # active: nền trắng, chữ đen nhạt
-        active_workspace    #F5F5F5 #F5F5F5 #333333
-
-        # inactive: nền trắng, chữ xám
-        inactive_workspace  #F5F5F5 #F5F5F5 #AAAAAA
-
-        # urgent: nền đỏ, chữ trắng
-        urgent_workspace    #FF3B30 #FF3B30 #FFFFFF
-    }
+       #                  border     background  text
+       focused_workspace  #00000000  #00000000   #000000
+       active_workspace   #00000000  #00000000   #000000
+       inactive_workspace #00000000  #00000000   #808080
+       urgent_workspace   #00000000  #00000000   #e60000
+   }
 }
 
 exec --no-startup-id xrandr --output eDP-1 --mode 1920x1200 --scale 0.9 
@@ -228,7 +224,7 @@ bindsym XF86MonBrightnessUp exec --no-startup-id brightnessctl set +5%
 bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 5%-
 
 # Wallpaper
-exec --no-startup-id /bin/bash /home/dat/.config/i3/change-wallpaper.sh
+exec --no-startup-id /bin/bash ~/.config/i3/change-wallpaper.sh
 
 # for mouse
 exec --no-startup-id i3-msg restart
@@ -238,9 +234,9 @@ exec --no-startup-id picom
 # Turn of Screen
 bindsym $mod+Shift+o exec xset dpms force off 
 
-hide_edge_borders smart
-# gaps inner 5
-# gaps outer 0
+#hide_edge_borders smart
+gaps inner 6
+gaps outer 6
 
 exec --no-startup-id ibus-daemon -drx
 
@@ -248,7 +244,7 @@ bindsym Mod1+Return exec nautilus
 
 exec --no-startup-id brightnessctl set 15% 
 
-bindsym $mod+Shift+w exec firefox
+bindsym $mod+Shift+b exec google-chrome-stable
 
 bindsym $mod+Shift+a exec anki
 
@@ -258,7 +254,6 @@ exec --no-startup-id flameshot
 
 exec --no-startup-id /bin/bash ~/.dropbox-dist/dropboxd
 
-hide_edge_borders smart
 default_border pixel 3
 
 assign [class="firefox"] $ws1
@@ -269,7 +264,7 @@ bindsym $mod+t exec /bin/bash /home/dat/.config/i3/toggle_display.sh
 # Alt+Tab: chuyển đến workspace cuối cùng được sử dụng
 bindsym Mod1+Tab workspace back_and_forth
 # Tắt border cho các cửa sổ floating
-for_window [floating] border pixel 0
+#for_window [floating] border pixel 0
 
 # for_window [floating] resize set 1700 950
 # for_window [floating] border none
