@@ -11,6 +11,11 @@ return {
     lazy = false,
     opts = {
       auto_install = true,
+      -- jdtls is started by nvim-jdtls (ftplugin/java.lua); keep mason-lspconfig
+      -- from enabling a second, root-less client for it.
+      automatic_enable = {
+        exclude = { "jdtls" },
+      },
       ensure_installed = {
         "lua_ls",
         "ts_ls",
@@ -201,6 +206,7 @@ return {
       vim.lsp.config.jsonls = {
         capabilities = capabilities
       }
+
       vim.lsp.config.odoo_ls = {
         cmd = {
           vim.fn.expand('/home/dat.tran5/.local/share/nvim/odoo/odoo_ls_server'),

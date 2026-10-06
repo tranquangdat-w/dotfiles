@@ -50,6 +50,10 @@ return {
           cmd = { "agy" },
           is_proc = "\\<agy\\>",
         },
+        ohmypi = {
+          cmd = { "omp" },
+          is_proc = "\\<omp\\>",
+        },
       },
     },
   },

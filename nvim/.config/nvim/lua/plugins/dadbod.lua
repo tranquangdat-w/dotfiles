@@ -61,7 +61,6 @@ return {
           if not ok or not (view._sessions and view._sessions[args.buf]) then return end
           local win = vim.fn.bufwinid(args.buf)
           if win == -1 or vim.api.nvim_win_get_config(win).relative ~= '' then return end
-          vim.api.nvim_win_set_height(win, math.floor(vim.o.lines * 0.65))
         end,
       })
       vim.api.nvim_create_autocmd('FileType', {
