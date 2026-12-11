@@ -11,6 +11,8 @@ vim.opt.relativenumber = true
 vim.opt.splitright = true
 vim.opt.smartcase = true
 vim.opt.ignorecase = true
+-- reload files changed outside nvim (0.13: uses file system watchers, no :checktime needed)
+vim.opt.autoread = true
 
 vim.opt.expandtab = true
 vim.opt.tabstop = 2
@@ -97,6 +99,13 @@ vim.keymap.set("n", "<leader>cp", function()
 end, { desc = "Copy absolute path to clipboard" })
 
 vim.keymap.set("x", "<leader>p", "\"_dP", { desc = "Paste without overwriting clipboard" })
+
+-- multicursor (nvim 0.13): <C-l> is taken by tmux-navigator, so clear cursors with <Esc>
+vim.keymap.set("n", "<Esc>", function()
+  local ns = vim.api.nvim_create_namespace("nvim.multicursor")
+  vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+  vim.cmd("nohlsearch")
+end, { desc = "Clear multicursors + search highlight" })
 
 -- quickfix
 vim.keymap.set("n", "<leader>cc", function()
